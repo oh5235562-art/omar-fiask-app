@@ -1,0 +1,159 @@
+
+/* عام */
+:root{
+  --accent:#ff7043;
+  --bg1: linear-gradient(135deg,#92adde 0%, #be6ba9 100%);
+  --card-bg: #ffffff;
+  --muted: #cc7373;
+}
+
+/* روابط الخطوط */
+body, html {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+}
+
+/* خلفية ترحيبية عامة */
+.bg-gradient{
+  min-height:100vh;
+  background: linear-gradient(180deg, rgba(18,94,160,0.95), rgba(58,123,213,0.95));
+  color: #fff;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+}
+
+/* شريط علوي */
+.topbar{
+  display:flex;
+  justify-content:flex-start; /* logo على الشمال */
+  align-items:center;
+  padding:14px 20px;
+  gap:10px;
+}
+.site-logo{
+  width:90px;
+  height:auto;
+  border-radius:8px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+}
+
+/* في صفحة داخلية أصغر */
+.site-logo-small { width:60px; margin-right:10px; }
+
+/* المنطقة الرئيسية للترحيب */
+.welcome-main{
+  max-width:920px;
+  margin:40px auto;
+  text-align:center;
+  padding:20px;
+}
+.user-photo{
+  width:150px;
+  height:160px;
+  object-fit:cover;
+  border-radius:50%;
+  border:5px solid rgba(255,255,255,0.15);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+.welcome-title{
+  font-family:'Lobster', cursive;
+  font-size:38px;
+  margin:18px 0 8px;
+  color:#810a0a;
+}
+.welcome-sub{
+  color: rgba(255, 255, 255, 0.95);
+  max-width:700px;
+  margin:auto;
+  font-size:17px;
+}
+.welcome-actions{ margin-top:20px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.btn{
+  background:var(--accent);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:600;
+  border:none;
+  cursor:pointer;
+}
+.hint{ display:block; margin-top:12px; color:rgba(255,255,255,0.85); }
+
+/* صفحة المحتوى/التحميل */
+.page-bg {
+  min-height:100vh;
+  background: #6f2323;
+  color:#882d2d;
+}
+
+/* العنوان */
+.download-main{
+  max-width:1100px;
+  margin:40px auto;
+  padding:20px;
+}
+.page-heading{
+  text-align:center;
+  font-size:28px;
+  margin-bottom:22px;
+  color:#222;
+}
+
+/* صندوق رسائل الخطأ */
+.flash-box{ background:#ffe7e7; color:#900; padding:10px 14px; border-radius:8px; margin-bottom:16px; }
+
+/* البطاقات */
+.cards{ display:flex; gap:18px; justify-content: center; flex-wrap:wrap; }
+.card{
+  width:320px;
+  background:var(--card-bg);
+  border-radius:12px;
+  padding:18px;
+  box-shadow: 0 6px 22px rgba(16,24,40,0.08);
+  text-align:right;
+}
+.card-title{ margin:0 0 6px 0; font-size:22px; }
+.card-desc{ color:var(--muted); font-size:14px; margin-bottom:12px; }
+
+/* خطوط مختلفة لكل منصة */
+.font-youtube{ font-family: 'Montserrat', sans-serif; font-weight:700; color:#e53935; }
+.font-tiktok{ font-family: 'Cairo', sans-serif; font-weight:700; color:#111; }
+.font-insta{ font-family: 'Lobster', cursive; font-weight:400; color:#833ab4; }
+
+/* input + زر */
+.card input[type="text"]{
+  width:100%;
+  padding:10px;
+  border:1px solid #0c0d0e;
+  border-radius:8px;
+  margin-bottom:10px;
+  font-size:14px;
+}
+.card button{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  font-weight:700;
+  cursor:pointer;
+  color:#fff;
+}
+.card-youtube button{ background: #e53935; }
+.card-tiktok button{ background: #000; }
+.card-insta button{ background: linear-gradient(45deg,#f58529,#dd2a7b); }
+
+/* مشاركة */
+.share-section{ text-align:center; margin-top:26px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.share-section button{ padding:8px 12px; border-radius:8px; border:1px solid #ddd; cursor:pointer; background:#fff; }
+
+/* تجاوب للشاشات الصغيرة */
+@media (max-width:760px){
+  .cards{ flex-direction:column; align-items:center; }
+  .card{ width:92%; }
+  .welcome-main{ padding:12px; }
+}

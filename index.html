@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>تحميل الفيديو — اختَر المصدر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Lobster&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body class="page-bg">
+  <header class="topbar">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="site-logo-small">
+    <a href="{{ url_for('welcome') }}" class="home-link">🏠 الصفحة الرئيسية</a>
+  </header>
+
+  <main class="download-main">
+    <h2 class="page-heading">اختر المصدر وحط رابط الفيديو</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-box">
+          {% for msg in messages %}
+            <p>{{ msg }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="cards">
+      <div class="card card-youtube">
+        <h3 class="card-title font-youtube">YouTube</h3>
+        <p class="card-desc">انسخ رابط فيديو يوتيوب هنا لتحميله بجودة عالية.</p>
+        <form action="{{ url_for('download') }}" method="post">
+          <input type="hidden" name="source" value="youtube">
+          <input type="text" name="url" placeholder="رابط فيديو YouTube" required>
+          <button type="submit">تحميل من يوتيوب</button>
+        </form>
+      </div>
+
+      <div class="card card-tiktok">
+        <h3 class="card-title font-tiktok">TikTok</h3>
+        <p class="card-desc">ادخل رابط TikTok (Video) — يدعم عادة روابط الفيديو العامة.</p>
+        <form action="{{ url_for('download') }}" method="post">
+          <input type="hidden" name="source" value="tiktok">
+          <input type="text" name="url" placeholder="رابط فيديو TikTok" required>
+          <button type="submit">تحميل من تيك توك</button>
+        </form>
+      </div>
+
+      <div class="card card-insta">
+        <h3 class="card-title font-insta">Instagram</h3>
+        <p class="card-desc">انسخ رابط منشور انستجرام (Reel أو Video) لتحميله.</p>
+        <form action="{{ url_for('download') }}" method="post">
+          <input type="hidden" name="source" value="instagram">
+          <input type="text" name="url" placeholder="رابط Instagram" required>
+          <button type="submit">تحميل من انستجرام</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="share-section">
+      <p>شارك الموقع:</p>
+      <button onclick="shareWhatsApp()">واتساب</button>
+      <button onclick="shareTwitter()">تويتر</button>
+      <button onclick="shareFacebook()">فيسبوك</button>
+      <button onclick="copyLink()">نسخ الرابط</button>
+    </div>
+  </main>
+
+<script>
+  function getLink() { return window.location.origin; }
+  function copyLink() {
+    const link = getLink();
+    navigator.clipboard.writeText(link).then(()=> alert('تم نسخ الرابط: ' + link));
+  }
+  function shareWhatsApp() {
+    const url = encodeURIComponent(getLink());
+    window.open('https://api.whatsapp.com/send?text=' + url, '_blank');
+  }
+  function shareTwitter(){
+    const url = encodeURIComponent(getLink());
+    window.open('https://twitter.com/intent/tweet?url=' + url, '_blank');
+  }
+  function shareFacebook(){
+    const url = encodeURIComponent(getLink());
+    window.open('https://www.facebook.com/sharer/sharer.php?u=' + url, '_blank');
+  }
+</script>
+</body>
+</html>
